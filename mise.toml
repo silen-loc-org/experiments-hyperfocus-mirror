@@ -1,0 +1,16 @@
+
+
+[tools]
+rust = "1.97"
+
+[tasks.run]
+description = "Build and run the app"
+run = "cargo run"
+
+[tasks.format]
+description = "Format the code and apply clippy fixes"
+run = ["cargo fmt", "cargo clippy --fix --allow-dirty"]
+
+[tasks.verify]
+description = "Run format check, tests, and clippy"
+run = ["cargo fmt -- --check", "cargo test", "cargo clippy -- -D warnings"]
